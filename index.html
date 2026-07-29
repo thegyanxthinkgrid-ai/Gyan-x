@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>GYAN X — AI Quiz Platform v2</title>
+<title>THINKGRID — AI Quiz Platform v2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Syne:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
-  
 /* ─── CSS VARIABLES ─────────────────────────────────────── */
 :root{
   --cyan:#00e5ff;--cyan2:#0ff;--blue:#3b82f6;--violet:#7c3aed;--emerald:#10b981;
@@ -443,10 +442,11 @@ body::after{
 /* Title */
 #cin-title{
   font-family:'Orbitron',sans-serif;font-weight:900;
-  font-size:clamp(2.6rem,9vw,5.8rem);letter-spacing:.07em;
+  font-size:clamp(1.7rem,7vw,3.6rem);letter-spacing:.04em;
   background:linear-gradient(to right,#00e5ff,#60a5fa,#a78bfa);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
   display:flex;align-items:center;opacity:0;
+  white-space:nowrap;
 }
 .cin-ltr{display:inline-block;opacity:0;will-change:transform,opacity,filter}
 .cin-spc{display:inline-block;width:.3em}
@@ -1311,17 +1311,20 @@ body::after{
         <!-- GX centre text -->
         <text id="gx-text" x="110" y="132" text-anchor="middle"
           font-family="Orbitron,sans-serif" font-weight="900" font-size="64"
-          fill="url(#cg1)" opacity="0" filter="url(#glow-f)">GX</text>
+          fill="url(#cg1)" opacity="0" filter="url(#glow-f)">TG</text>
       </svg>
     </div>
 
     <div id="cin-title">
-      <span class="cin-ltr" id="cl-G">G</span><span
-           class="cin-ltr" id="cl-Y">Y</span><span
-           class="cin-ltr" id="cl-A">A</span><span
-           class="cin-ltr" id="cl-N">N</span><span
-           class="cin-spc">&nbsp;</span><span
-           class="cin-ltr" id="cl-X">X</span>
+      <span class="cin-ltr" id="cl-0">T</span><span
+           class="cin-ltr" id="cl-1">H</span><span
+           class="cin-ltr" id="cl-2">I</span><span
+           class="cin-ltr" id="cl-3">N</span><span
+           class="cin-ltr" id="cl-4">K</span><span
+           class="cin-ltr" id="cl-5">G</span><span
+           class="cin-ltr" id="cl-6">R</span><span
+           class="cin-ltr" id="cl-7">I</span><span
+           class="cin-ltr" id="cl-8">D</span>
     </div>
 
     <div id="cin-tagline">AI · QUIZ · MULTIPLAYER</div>
@@ -1338,7 +1341,7 @@ body::after{
       <div style="display:flex;justify-content:space-between;align-items:flex-start">
         <div>
           <button id="global-back-btn" class="navlink" style="display:none;margin-bottom:.5rem;padding:.25rem .7rem;font-size:.6rem" onclick="goBack()">← Back</button>
-          <div class="htitle">GYAN X</div>
+          <div class="htitle">THINKGRID</div>
           <div class="hsub"><span class="ldot"></span> AI-Powered Cognitive Evaluation Portal v2</div>
         </div>
         <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:flex-end">
@@ -1370,7 +1373,7 @@ body::after{
       </div>
     </div>
     <div id="content"></div>
-    <div class="footer">GYAN X v2 // 150+ QUESTIONS // AI // MULTIPLAYER // © 2026</div>
+    <div class="footer">THINKGRID v2 // 150+ QUESTIONS // AI // MULTIPLAYER // © 2026</div>
   </div>
 
   <div class="sidebar">
@@ -1686,9 +1689,9 @@ const Voice = (function(){
       'Session over. Use this to come back stronger.',
     ],
     greet:[
-      'Welcome to GYAN X. Let us begin.',
+      'Welcome to THINKGRID. Let us begin.',
       'Good to have you here. Ready when you are.',
-      'GYAN X is ready. Let us see what you know.',
+      'THINKGRID is ready. Let us see what you know.',
       'Welcome back. Time to sharpen your mind.',
     ],
     mode_speed:[
@@ -1745,20 +1748,20 @@ const Voice = (function(){
   let _fetching = {};
 
   const PROMPTS = {
-    correct:   'You are the GYAN X AI quiz host — calm, authoritative, professional. A player just answered correctly. Write ONE short spoken line, max 8 words. Tone: composed and affirming, like a BBC presenter. No exclamation marks. No quotes. No emojis.',
-    wrong:     'You are the GYAN X AI quiz host — calm, authoritative, professional. A player answered incorrectly. Write ONE short spoken line, max 8 words. Tone: neutral and composed — no mockery, no over-consoling. No quotes.',
-    combo:     'You are the GYAN X AI quiz host — calm, authoritative, professional. A player is on a winning streak. Write ONE line of restrained admiration, max 10 words. Tone: like a seasoned sports commentator noting an impressive run. No quotes.',
-    eliminated:'You are the GYAN X AI quiz host — calm, authoritative, professional. A player has been eliminated in Survival mode. Write ONE composed farewell line, max 10 words. Tone: respectful and final, like a tournament MC. No quotes.',
-    greet:     'You are the GYAN X AI quiz host — calm, authoritative, professional. Welcome a player to the platform. Write ONE short spoken greeting, max 12 words. Tone: warm but measured — think a refined game show opening. No quotes.',
-    mode_speed:    'You are the GYAN X AI quiz host. A player just selected Speed mode (60-second timer). Write ONE concise announcement line, max 10 words. Professional tone. No quotes.',
-    mode_survival: 'You are the GYAN X AI quiz host. A player selected Survival mode (one wrong answer ends the game). Write ONE line that conveys the stakes clearly, max 10 words. Measured, serious tone. No quotes.',
-    mode_fusion:   'You are the GYAN X AI quiz host. A player selected Fusion mode (wrong answers drain time). Write ONE line explaining the stakes cleanly, max 10 words. Professional tone. No quotes.',
-    mode_battle:   'You are the GYAN X AI quiz host. A player selected Multiplayer Battle mode. Write ONE composed announcement line, max 10 words. Tone: professional sports broadcast. No quotes.',
-    result_LEGENDARY:'You are the GYAN X AI quiz host. A player achieved LEGENDARY grade — the highest tier. Write ONE line of genuine, measured admiration, max 12 words. Composed, not over-the-top. No quotes.',
-    result_CHAMPION: 'You are the GYAN X AI quiz host. A player achieved CHAMPION grade. Write ONE affirming line, max 10 words. Tone: confident and professional. No quotes.',
-    result_EXPERT:   'You are the GYAN X AI quiz host. A player achieved EXPERT grade. Write ONE line acknowledging the result and encouraging further improvement, max 12 words. No quotes.',
-    result_PROFICIENT:'You are the GYAN X AI quiz host. A player achieved PROFICIENT grade. Write ONE balanced line — acknowledge progress, encourage growth — max 12 words. No quotes.',
-    result_INITIATE: 'You are the GYAN X AI quiz host. A player achieved INITIATE grade (the entry level). Write ONE respectful motivating line, max 12 words. No condescension. No quotes.',
+    correct:   'You are the THINKGRID AI quiz host — calm, authoritative, professional. A player just answered correctly. Write ONE short spoken line, max 8 words. Tone: composed and affirming, like a BBC presenter. No exclamation marks. No quotes. No emojis.',
+    wrong:     'You are the THINKGRID AI quiz host — calm, authoritative, professional. A player answered incorrectly. Write ONE short spoken line, max 8 words. Tone: neutral and composed — no mockery, no over-consoling. No quotes.',
+    combo:     'You are the THINKGRID AI quiz host — calm, authoritative, professional. A player is on a winning streak. Write ONE line of restrained admiration, max 10 words. Tone: like a seasoned sports commentator noting an impressive run. No quotes.',
+    eliminated:'You are the THINKGRID AI quiz host — calm, authoritative, professional. A player has been eliminated in Survival mode. Write ONE composed farewell line, max 10 words. Tone: respectful and final, like a tournament MC. No quotes.',
+    greet:     'You are the THINKGRID AI quiz host — calm, authoritative, professional. Welcome a player to the platform. Write ONE short spoken greeting, max 12 words. Tone: warm but measured — think a refined game show opening. No quotes.',
+    mode_speed:    'You are the THINKGRID AI quiz host. A player just selected Speed mode (60-second timer). Write ONE concise announcement line, max 10 words. Professional tone. No quotes.',
+    mode_survival: 'You are the THINKGRID AI quiz host. A player selected Survival mode (one wrong answer ends the game). Write ONE line that conveys the stakes clearly, max 10 words. Measured, serious tone. No quotes.',
+    mode_fusion:   'You are the THINKGRID AI quiz host. A player selected Fusion mode (wrong answers drain time). Write ONE line explaining the stakes cleanly, max 10 words. Professional tone. No quotes.',
+    mode_battle:   'You are the THINKGRID AI quiz host. A player selected Multiplayer Battle mode. Write ONE composed announcement line, max 10 words. Tone: professional sports broadcast. No quotes.',
+    result_LEGENDARY:'You are the THINKGRID AI quiz host. A player achieved LEGENDARY grade — the highest tier. Write ONE line of genuine, measured admiration, max 12 words. Composed, not over-the-top. No quotes.',
+    result_CHAMPION: 'You are the THINKGRID AI quiz host. A player achieved CHAMPION grade. Write ONE affirming line, max 10 words. Tone: confident and professional. No quotes.',
+    result_EXPERT:   'You are the THINKGRID AI quiz host. A player achieved EXPERT grade. Write ONE line acknowledging the result and encouraging further improvement, max 12 words. No quotes.',
+    result_PROFICIENT:'You are the THINKGRID AI quiz host. A player achieved PROFICIENT grade. Write ONE balanced line — acknowledge progress, encourage growth — max 12 words. No quotes.',
+    result_INITIATE: 'You are the THINKGRID AI quiz host. A player achieved INITIATE grade (the entry level). Write ONE respectful motivating line, max 12 words. No condescension. No quotes.',
   };
 
   async function _fetchOneLine(situation){
@@ -2177,16 +2180,20 @@ function mpReceive(raw){
     setTimeout(()=>svgOpacity(id,1,200),960+i*50);
   });
 
-  // ── PHASE 4 — 1000ms: GX TEXT ──────────────────────────
+  // ── PHASE 4 — 1000ms: TG TEXT ──────────────────────────
   setTimeout(()=>svgOpacity('gx-text',1,400),1000);
 
   // ── PHASE 5 — 1250ms: TITLE LETTERS FLY IN ─────────────
   const letterDefs=[
-    {id:'cl-G', tx:'0',      ty:'-60px', scale:'1',   blur:'8px'},
-    {id:'cl-Y', tx:'-60px',  ty:'0',     scale:'1',   blur:'8px'},
-    {id:'cl-A', tx:'0',      ty:'60px',  scale:'1',   blur:'8px'},
-    {id:'cl-N', tx:'60px',   ty:'0',     scale:'1',   blur:'8px'},
-    {id:'cl-X', tx:'0',      ty:'0',     scale:'2.8', blur:'10px'},
+    {id:'cl-0', tx:'0',      ty:'-60px', scale:'1',   blur:'8px'},
+    {id:'cl-1', tx:'-60px',  ty:'0',     scale:'1',   blur:'8px'},
+    {id:'cl-2', tx:'0',      ty:'60px',  scale:'1',   blur:'8px'},
+    {id:'cl-3', tx:'60px',   ty:'0',     scale:'1',   blur:'8px'},
+    {id:'cl-4', tx:'0',      ty:'-60px', scale:'1',   blur:'8px'},
+    {id:'cl-5', tx:'-60px',  ty:'0',     scale:'1',   blur:'8px'},
+    {id:'cl-6', tx:'0',      ty:'60px',  scale:'1',   blur:'8px'},
+    {id:'cl-7', tx:'60px',   ty:'0',     scale:'1',   blur:'8px'},
+    {id:'cl-8', tx:'0',      ty:'0',     scale:'1.8', blur:'10px'},
   ];
   document.getElementById('cin-title').style.opacity='1';
 
@@ -2202,7 +2209,7 @@ function mpReceive(raw){
         el.style.filter='blur(0)';
         el.style.opacity='1';
       }));
-    },1250+i*80);
+    },1250+i*60);
   });
 
   // ── PHASE 6 — 1950ms: TAGLINE ──────────────────────────
@@ -2420,7 +2427,7 @@ function sendLiveFriendRequest(){
   showToast(`📨 Friend request sent to ${mpOpponentName}.`);
 }
 
-// ── GYAN X Notifications ───────────────────────────────────────
+// ── THINKGRID Notifications ───────────────────────────────────────
 // Real push delivery between two browsers with no backend of our own:
 // we use ntfy.sh, a free public pub/sub relay, called directly from the
 // browser. Each player listens on a topic derived from their own friend
@@ -2457,7 +2464,7 @@ function startNtfyListener(){
   }catch(e){}
 }
 function handleIncomingNotification(data){
-  const title=data.title||'GYAN X';
+  const title=data.title||'THINKGRID';
   const body=data.message||'';
   const clickUrl=data.click||'';
   function joinNow(){
@@ -2476,7 +2483,7 @@ function handleIncomingNotification(data){
   }
 }
 
-// ── Invite an accepted friend to a battle (sends a direct GYAN X notification) ─
+// ── Invite an accepted friend to a battle (sends a direct THINKGRID notification) ─
 function ensureHostRoom(cb,onErr){
   if(mpPeer&&mpRole==='host'&&mpRoomCode&&mpPeer.open){cb(mpRoomCode);return;}
   mpCleanup();
@@ -3084,7 +3091,7 @@ function screenFriends(el){
         }).join('');
 
     el.innerHTML=`<div style="display:flex;flex-direction:column;gap:1.25rem;max-width:30rem;margin:0 auto">
-      <div><div class="stitle" style="background:linear-gradient(to right,#34d399,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:1.6rem">👥 Friends</div><div class="ssub">Send a request — once they accept, GYAN X notifies them directly when you invite them to battle.</div></div>
+      <div><div class="stitle" style="background:linear-gradient(to right,#34d399,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:1.6rem">👥 Friends</div><div class="ssub">Send a request — once they accept, THINKGRID notifies them directly when you invite them to battle.</div></div>
 
       ${(window.Notification&&Notification.permission==='default')?`<button class="friend-btn" id="btn-enable-notif" style="align-self:flex-start">🔔 Enable Battle Invite Notifications</button>`:''}
 
@@ -3442,8 +3449,8 @@ window._muted=false;
 
   <!-- HERO BAND -->
   <div id="ab-hero">
-    <div class="ab-hero-badge">⬡ About GYAN X</div>
-    <div class="ab-hero-title">GYAN X</div>
+    <div class="ab-hero-badge">⬡ About THINKGRID</div>
+    <div class="ab-hero-title">THINKGRID</div>
     <div class="ab-hero-tag">Knowledge Meets Competition</div>
     <p class="ab-hero-sub">
       An AI-powered learning platform designed to transform knowledge into an
@@ -3458,14 +3465,14 @@ window._muted=false;
   <section>
     <div class="ab-inner">
       <div class="ab-eyebrow ab-reveal">Our Story</div>
-      <h2 class="ab-title ab-reveal ab-d1">What is <span>GYAN X?</span></h2>
+      <h2 class="ab-title ab-reveal ab-d1">What is <span>THINKGRID?</span></h2>
       <p class="ab-desc ab-reveal ab-d2">The platform reimagining how knowledge is consumed, tested, and celebrated in the digital age.</p>
 
       <div class="ab-two-col">
         <div class="ab-text ab-reveal ab-d2">
-          <p><strong>GYAN X</strong> is an AI-powered quiz and learning platform that transforms the way people engage with knowledge. Built at the intersection of artificial intelligence and competitive learning, GYAN X converts passive study into an active, stimulating, and deeply rewarding experience.</p>
-          <p>At its core, GYAN X uses advanced AI to generate dynamic, curriculum-relevant questions in real time — adapting difficulty, topic coverage, and challenge style to match each learner's growth. No two sessions are ever the same.</p>
-          <p>We believe the most effective learning happens when stakes are real, competition is healthy, and feedback is instant. GYAN X blends <strong>gamification, multiplayer battles, and intelligent analytics</strong> into a single seamless platform — so students don't just learn; they compete, improve, and excel.</p>
+          <p><strong>THINKGRID</strong> is an AI-powered quiz and learning platform that transforms the way people engage with knowledge. Built at the intersection of artificial intelligence and competitive learning, THINKGRID converts passive study into an active, stimulating, and deeply rewarding experience.</p>
+          <p>At its core, THINKGRID uses advanced AI to generate dynamic, curriculum-relevant questions in real time — adapting difficulty, topic coverage, and challenge style to match each learner's growth. No two sessions are ever the same.</p>
+          <p>We believe the most effective learning happens when stakes are real, competition is healthy, and feedback is instant. THINKGRID blends <strong>gamification, multiplayer battles, and intelligent analytics</strong> into a single seamless platform — so students don't just learn; they compete, improve, and excel.</p>
         </div>
         <div class="ab-terminal ab-reveal ab-d3">
           <div class="ab-tbar">
@@ -3503,10 +3510,10 @@ window._muted=false;
             <div class="ab-founder-badge">Founder · Creator</div>
           </div>
           <div class="ab-founder-right">
-            <div class="ab-founder-role">GYAN X · Est. 2026</div>
+            <div class="ab-founder-role">THINKGRID · Est. 2026</div>
             <div class="ab-founder-name">Mrigank Upadhyay</div>
             <div class="ab-founder-title-line"></div>
-            <p class="ab-founder-bio"><strong>Mrigank Upadhyay</strong> is the Founder &amp; Creator of GYAN X. Driven by a deep passion for technology and a conviction that learning should never be passive, he built GYAN X to make knowledge more <strong>engaging, interactive, and competitive</strong> for learners in the digital age — creating an educational ecosystem where AI amplifies the human drive to learn.</p>
+            <p class="ab-founder-bio"><strong>Mrigank Upadhyay</strong> is the Founder &amp; Creator of THINKGRID. Driven by a deep passion for technology and a conviction that learning should never be passive, he built THINKGRID to make knowledge more <strong>engaging, interactive, and competitive</strong> for learners in the digital age — creating an educational ecosystem where AI amplifies the human drive to learn.</p>
             <div class="ab-founder-tags">
               <span class="ab-founder-tag">AI &amp; EdTech</span>
               <span class="ab-founder-tag">Product Builder</span>
@@ -3530,13 +3537,13 @@ window._muted=false;
           <div class="ab-mv-icon">🎯</div>
           <div class="ab-mv-label">Our Mission</div>
           <div class="ab-mv-head">Making learning smarter, not harder</div>
-          <div class="ab-mv-body">To make learning <strong style="color:var(--text1)">smarter, more engaging, and genuinely accessible</strong> — powered by artificial intelligence, driven by innovation, and amplified through healthy competition. Every question asked on GYAN X is a step toward a learner who thinks faster, retains more, and reaches further.</div>
+          <div class="ab-mv-body">To make learning <strong style="color:var(--text1)">smarter, more engaging, and genuinely accessible</strong> — powered by artificial intelligence, driven by innovation, and amplified through healthy competition. Every question asked on THINKGRID is a step toward a learner who thinks faster, retains more, and reaches further.</div>
         </div>
         <div class="ab-mv-card ab-reveal ab-d3" style="--amc:rgba(167,139,250,.4)">
           <div class="ab-mv-icon">🌐</div>
           <div class="ab-mv-label">Our Vision</div>
           <div class="ab-mv-head">Technology and education, unified</div>
-          <div class="ab-mv-body">To build a future where technology and education work together seamlessly — inspiring lifelong learning across the world. We envision GYAN X as the global standard for competitive, AI-driven education: a platform where a student in any city can challenge a peer across the globe and grow without boundaries.</div>
+          <div class="ab-mv-body">To build a future where technology and education work together seamlessly — inspiring lifelong learning across the world. We envision THINKGRID as the global standard for competitive, AI-driven education: a platform where a student in any city can challenge a peer across the globe and grow without boundaries.</div>
         </div>
       </div>
     </div>
@@ -3544,12 +3551,12 @@ window._muted=false;
 
   <div class="ab-divider"></div>
 
-  <!-- WHY GYAN X -->
+  <!-- WHY THINKGRID -->
   <section>
     <div class="ab-inner">
       <div class="ab-eyebrow ab-reveal">Platform Capabilities</div>
-      <h2 class="ab-title ab-reveal ab-d1">Why <span>GYAN X?</span></h2>
-      <p class="ab-desc ab-reveal ab-d2">Eight pillars that make GYAN X the most compelling learning platform you'll ever compete on.</p>
+      <h2 class="ab-title ab-reveal ab-d1">Why <span>THINKGRID?</span></h2>
+      <p class="ab-desc ab-reveal ab-d2">Eight pillars that make THINKGRID the most compelling learning platform you'll ever compete on.</p>
       <div class="ab-feat-grid">
         <div class="ab-feat-card ab-reveal ab-d1"><div class="ab-feat-icon">🤖</div><div class="ab-feat-title">AI-Powered Quiz Engine</div><div class="ab-feat-desc">Questions generated in real time by our neural model — calibrated to your difficulty level, never repeated, always relevant.</div></div>
         <div class="ab-feat-card ab-reveal ab-d2"><div class="ab-feat-icon">⚡</div><div class="ab-feat-title">Interactive Learning</div><div class="ab-feat-desc">Instant feedback after every answer, with detailed explanations that reinforce concepts and accelerate understanding.</div></div>
@@ -3575,7 +3582,7 @@ window._muted=false;
         <div class="ab-val-card ab-reveal ab-d2"><span class="ab-val-icon">🏅</span><div class="ab-val-title">Excellence</div><div class="ab-val-desc">We hold the platform to a high standard. Good enough isn't in our vocabulary — we build for the best version of every user.</div></div>
         <div class="ab-val-card ab-reveal ab-d3"><span class="ab-val-icon">📖</span><div class="ab-val-title">Learning</div><div class="ab-val-desc">Learning is a discipline, not a destination. We create conditions where curiosity is rewarded and growth is the natural outcome.</div></div>
         <div class="ab-val-card ab-reveal ab-d4"><span class="ab-val-icon">🤝</span><div class="ab-val-title">Integrity</div><div class="ab-val-desc">We build trust through transparency. Our AI and platform architecture are always in service of the learner — never against them.</div></div>
-        <div class="ab-val-card ab-reveal ab-d5"><span class="ab-val-icon">🌍</span><div class="ab-val-title">Accessibility</div><div class="ab-val-desc">Quality education should cross every barrier. GYAN X is open, inclusive, and powerful regardless of device or location.</div></div>
+        <div class="ab-val-card ab-reveal ab-d5"><span class="ab-val-icon">🌍</span><div class="ab-val-title">Accessibility</div><div class="ab-val-desc">Quality education should cross every barrier. THINKGRID is open, inclusive, and powerful regardless of device or location.</div></div>
         <div class="ab-val-card ab-reveal ab-d6"><span class="ab-val-icon">📈</span><div class="ab-val-title">Growth</div><div class="ab-val-desc">Every update and AI refinement aims at one thing: helping learners go further than they thought possible.</div></div>
       </div>
     </div>
@@ -3598,7 +3605,7 @@ window._muted=false;
             <div class="ab-contact-icon-wrap">✉️</div>
             <div class="ab-contact-text">
               <div class="ab-contact-type">Email Us</div>
-              <div class="ab-contact-val">the.gyan.x.thinkgrid@gmail.com</div>
+              <div class="ab-contact-val">thinkgridquiz@gmail.com</div>
               <div class="ab-contact-hint">Drop a message — we respond to every single one.</div>
             </div>
           </div>
@@ -3609,7 +3616,7 @@ window._muted=false;
             <div class="ab-contact-icon-wrap">📸</div>
             <div class="ab-contact-text">
               <div class="ab-contact-type">Instagram</div>
-              <div class="ab-contact-val">@the.gyan_x</div>
+              <div class="ab-contact-val">https://www.instagram.com/think__grid/</div>
               <div class="ab-contact-hint">Follow for updates, quiz challenges &amp; platform news.</div>
             </div>
           </div>
@@ -3622,18 +3629,18 @@ window._muted=false;
   <!-- ABOUT FOOTER -->
   <div id="ab-footer">
     <div class="ab-footer-brand">
-      <div class="ab-footer-logo">GYAN X</div>
+      <div class="ab-footer-logo">THINKGRID</div>
       <div class="ab-footer-tag">Knowledge Meets Competition</div>
       <div class="ab-footer-desc">An AI-powered learning platform built to make knowledge engaging, competitive, and rewarding for every learner.</div>
     </div>
     <div class="ab-footer-links">
       <div class="ab-footer-links-title">Platform</div>
-      <a href="#ab-hero" onclick="document.getElementById('about-section').scrollTo({top:0,behavior:'smooth'});return false">About GYAN X</a>
+      <a href="#ab-hero" onclick="document.getElementById('about-section').scrollTo({top:0,behavior:'smooth'});return false">About THINKGRID</a>
       <a href="mailto:the.gyan.x.thinkgrid@gmail.com">Email Us</a>
       <a href="https://www.instagram.com/the.gyan_x/" target="_blank" rel="noopener">Instagram</a>
     </div>
     <div class="ab-footer-copy">
-      <span>© 2026 GYAN X · All Rights Reserved</span>
+      <span>© 2026 THINKGRID · All Rights Reserved</span>
       <span>Founder &amp; Creator · Mrigank Upadhyay</span>
     </div>
   </div>
